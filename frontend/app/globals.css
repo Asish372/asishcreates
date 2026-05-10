@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@source not "../temp_extract";
+@source not "../temp_zip_extract";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-display: var(--font-display), serif;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+.grid-cols-13 {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+
+@layer base {
+  :root {
+    --primary: #FAFAFA;
+    --secondary: #FFFFFF;
+    --accent: #B28228; /* Slightly darker gold for accessibility on light bg */
+    --cream: #1A1A1A;
+    --muted: #666666;
+    --border: #E5E5E5;
+    --gradient-color: #8350e8;
+    --sparkles-color: #8350e8;
+  }
+
+  .dark {
+    --primary: #0A0A0A;
+    --secondary: #111111;
+    --accent: #E8D5A3;
+    --cream: #F0EBD8;
+    --muted: #888888;
+    --border: #222222;
+    --gradient-color: #8350e8;
+    --sparkles-color: #ffffff;
+  }
+
+  /* Removed global transition as it's a performance killer */
+  /* * {
+    @apply transition-colors duration-700 ease-in-out;
+  } */
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-primary text-cream transition-colors duration-700 ease-in-out;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-accent;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-12;
+  }
+
+  .text-prose {
+    @apply text-lg leading-relaxed text-cream/90;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@keyframes infinite-slider-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - (var(--slider-gap, 16px) / 2)), 0, 0);
+  }
+}
+
+@keyframes infinite-slider-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-50% - (var(--slider-gap, 16px) / 2)), 0);
+  }
+}
+
+.animate-infinite-slider-x {
+  animation: infinite-slider-x var(--slider-duration, 25s) linear infinite;
+  animation-direction: var(--slider-direction, normal);
+}
+
+.animate-infinite-slider-y {
+  animation: infinite-slider-y var(--slider-duration, 25s) linear infinite;
+  animation-direction: var(--slider-direction, normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-infinite-slider-x,
+  .animate-infinite-slider-y {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+}

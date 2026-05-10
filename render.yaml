@@ -1,0 +1,50 @@
+services:
+  # --------------------------------------------------------------------------
+  # BACKEND SERVICE (Node.js Express)
+  # --------------------------------------------------------------------------
+  - type: web
+    name: asish-portfolio-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        fromService:
+          name: asish-portfolio-frontend
+          type: web
+          property: url
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false # User must set this in Render UI
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false # User must set this in Render UI
+      - key: ADMIN_PASSWORD
+        sync: false # User must set this in Render UI
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+
+  # --------------------------------------------------------------------------
+  # FRONTEND SERVICE (Next.js)
+  # --------------------------------------------------------------------------
+  - type: web
+    name: asish-portfolio-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          name: asish-portfolio-backend
+          type: web
+          property: url
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false # User must set this in Render UI
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false # User must set this in Render UI
