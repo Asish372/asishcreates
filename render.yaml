@@ -15,16 +15,13 @@ services:
       - key: NODE_ENV
         value: production
       - key: FRONTEND_URL
-        fromService:
-          name: asish-portfolio-frontend
-          type: web
-          property: url
+        sync: false # Set this to your frontend URL after it is created
       - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false # User must set this in Render UI
+        sync: false
       - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
-        sync: false # User must set this in Render UI
+        sync: false
       - key: ADMIN_PASSWORD
-        sync: false # User must set this in Render UI
+        sync: false
       - key: ADMIN_SESSION_SECRET
         generateValue: true
 
@@ -40,11 +37,8 @@ services:
     startCommand: npm run start
     envVars:
       - key: NEXT_PUBLIC_API_URL
-        fromService:
-          name: asish-portfolio-backend
-          type: web
-          property: url
+        sync: false # Set this to your backend URL after it is created
       - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false # User must set this in Render UI
+        sync: false
       - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
-        sync: false # User must set this in Render UI
+        sync: false
